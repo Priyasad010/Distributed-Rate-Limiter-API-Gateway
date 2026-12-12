@@ -91,6 +91,7 @@ describe('Gateway proxy + cache (e2e, real Redis)', () => {
 
     const second = await get('/gateway/posts?limit=2').expect(200);
     expect(second.headers['x-cache']).toBe('HIT');
+    expect(second.headers['cache-control']).toBe('no-store'); // browsers must not skip the gateway
     expect(second.body).toEqual(first.body);
     expect(upstreamHits).toBe(1);
 

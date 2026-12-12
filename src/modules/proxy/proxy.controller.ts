@@ -37,6 +37,9 @@ export class ProxyController {
     res.status(result.status);
     for (const [name, value] of Object.entries(result.headers)) res.setHeader(name, value);
     res.setHeader('X-Cache', result.cache);
+    // Every call must reach the gateway so it is counted against the quota; the Redis cache
+    // (not the client's HTTP cache) is what serves repeats.
+    res.setHeader('Cache-Control', 'no-store');
     res.end(result.body);
   }
 
