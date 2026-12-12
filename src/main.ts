@@ -41,10 +41,10 @@ async function bootstrap(): Promise<void> {
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
-  // The roadmap lists /docs; keep it as a convenience redirect.
-  app.getHttpAdapter().get('/docs', (_req: unknown, res: { redirect: (url: string) => void }) =>
-    res.redirect('/api/docs'),
-  );
+  // The roadmap lists /docs, and visitors of the bare URL should land on the docs, not a 404.
+  const toDocs = (_req: unknown, res: { redirect: (url: string) => void }): void => res.redirect('/api/docs');
+  app.getHttpAdapter().get('/docs', toDocs);
+  app.getHttpAdapter().get('/', toDocs);
 
   const port = config.get<number>('PORT', 3000);
   await app.listen(port);

@@ -8,7 +8,7 @@
 
 A multi-tenant **API gateway** that authenticates callers with hashed API keys, enforces **per-tenant rate limits with atomic Redis Lua scripts** (Token Bucket or Sliding Window), reverse-proxies requests to each tenant's upstream, caches `GET` responses in Redis, and records usage analytics.
 
-> **Live demo:** _add your Swagger URL after deploying, e.g. `https://<service>.onrender.com/api/docs`_
+> **Try it:** clone, `docker compose up -d`, `npm run start:dev`, open `http://localhost:3000/api/docs`. See [Run a live demo locally](#run-a-live-demo-locally) to share it through a public URL.
 
 ## Highlights
 
@@ -150,6 +150,23 @@ docker compose --profile app up --build      # app on http://localhost:3000
 | `UPSTREAM_TIMEOUT_MS` | `10000` | Upstream timeout (-> `504`) |
 | `TELEMETRY_FLUSH_INTERVAL_MS` | `5000` | RequestLog flush interval |
 | `TELEMETRY_BATCH_SIZE` | `100` | Flush early at this many buffered rows |
+
+## Run a live demo locally
+
+Expose your local gateway through a free [Cloudflare Quick Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (no account needed):
+
+```bash
+docker compose up -d && npm run start:dev          # terminal 1
+cloudflared tunnel --protocol http2 --url http://localhost:3000   # terminal 2
+```
+
+`cloudflared` prints a `https://<random-words>.trycloudflare.com` URL; open `/api/docs` on it. Then in Swagger:
+
+1. `POST /api/v1/tenants` with an `upstreamUrl` such as `https://jsonplaceholder.typicode.com`; copy the `gw_live_...` key (shown once).
+2. **Authorize** with that key.
+3. `GET /gateway/posts/1` repeatedly: `X-RateLimit-Remaining` drops, `X-Cache` goes `MISS` then `HIT`, and the 11th call in a minute returns `429` with `Retry-After`.
+
+The URL lasts only while the tunnel runs; stop it with `Ctrl+C` when finished.
 
 ## Testing
 
