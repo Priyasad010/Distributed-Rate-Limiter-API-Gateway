@@ -31,5 +31,5 @@ Source of truth: `SE Intern Portfolio Project Roadmap.pdf`. Build ONE phase at a
 - [x] Day 3 Lua Token Bucket / Sliding Window, RateLimitGuard, headers
 - [x] Day 4 Proxy `/gateway/*` + Redis GET cache
 - [x] Day 5 Telemetry interceptor + `/api/v1/analytics/summary`
-- [ ] Day 6 Unit + E2E burst tests, GitHub Actions CI
+- [x] Day 6 Unit + E2E burst tests, GitHub Actions CI
 - [ ] Day 7 Multi-stage Dockerfile, Neon/Upstash/Render deploy, README with diagram + benchmarks
