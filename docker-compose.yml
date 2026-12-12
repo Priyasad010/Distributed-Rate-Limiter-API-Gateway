@@ -35,5 +35,23 @@ services:
       timeout: 5s
       retries: 5
 
+  # Full stack in containers (production image):  docker compose --profile app up --build
+  app:
+    profiles: ['app']
+    build: .
+    container_name: gateway-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gateway:gateway@postgres:5432/gateway?schema=public
+      REDIS_URL: redis://redis:6379
+      PORT: '3000'
+    ports:
+      - '${APP_PORT:-3000}:3000'
+    mem_limit: 256m
+
 volumes:
   pgdata:

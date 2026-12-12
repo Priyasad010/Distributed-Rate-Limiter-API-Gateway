@@ -1,0 +1,18 @@
+# Render Blueprint: free web service built from the Dockerfile.
+# Database: Neon (PostgreSQL)   Cache: Upstash (Redis)   -> both set as secrets in the Render dashboard.
+services:
+  - type: web
+    name: api-gateway-rate-limiter
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL # Neon connection string (direct, non-pooled, sslmode=require)
+        sync: false
+      - key: REDIS_URL # Upstash connection string (rediss://...)
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: '60'
