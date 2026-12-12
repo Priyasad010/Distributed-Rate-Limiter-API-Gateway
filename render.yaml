@@ -5,6 +5,10 @@ services:
     name: api-gateway-rate-limiter
     runtime: docker
     plan: free
+    # Keep Render, Neon and Upstash in the SAME region: every request makes several Redis round trips.
+    # Options: oregon | ohio | virginia | frankfurt | singapore
+    region: singapore
+    branch: main
     healthCheckPath: /health
     autoDeploy: true
     envVars:
