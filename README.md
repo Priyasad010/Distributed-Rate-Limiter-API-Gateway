@@ -19,6 +19,16 @@ A multi-tenant **API gateway** that authenticates callers with hashed API keys, 
 - **Security by design.** API keys are shown once and stored only as SHA-256 hashes; keys are never forwarded upstream; cache entries are isolated per tenant and per `Authorization` value.
 - **Resilient.** Redis outage → rate limiter fails open and cache degrades to pass-through; request logging is write-behind and never blocks a request.
 
+## Screenshots
+
+**Quota exhausted: `429` with `Retry-After` and `X-RateLimit-*` headers** (Swagger UI, free tier = 10 requests/min)
+
+![429 Too Many Requests](docs/images/429.png)
+
+**Per-tenant analytics:** totals, block rate, cache hit ratio and p95 latency from the write-behind request log
+
+![Analytics summary](docs/images/analytics.png)
+
 ## Architecture
 
 ```mermaid
